@@ -1,59 +1,118 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HORA TV Live Player</title>
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  <title>Live Player</title>
+body {
+  background: #080a0e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+.player {
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto;
+  background: #101318;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-      overflow: hidden;
-    }
+.topbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #151a22;
+}
 
-    .player-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-    }
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+}
 
-    iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-  </style>
+.brand span {
+  color: #168cff;
+}
+
+.live {
+  font-size: 12px;
+  color: #ff4040;
+  font-weight: bold;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+
+.screen iframe {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border: none;
+}
+
+.bottom {
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #151a22;
+  font-size: 12px;
+  color: #aab0bb;
+}
+
+@media(max-width:600px) {
+  .player {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .topbar {
+    height: 45px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="player-container">
+<div class="player">
+
+  <div class="topbar">
+    <div class="brand">HORA <span>TV</span></div>
+    <div class="live">● LIVE</div>
+  </div>
+
+  <div class="screen">
     <iframe
-      src="https://suniliv.pages.dev/ptest1?id=sony-ten-1-hd"
-      title="Live Video Player"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
-      referrerpolicy="strict-origin-when-cross-origin"
+      src="https://player.kick.com/nir4728?autoplay=true&muted=false"
+      allow="autoplay; fullscreen; picture-in-picture"
       allowfullscreen>
     </iframe>
   </div>
 
+  <div class="bottom">
+    <span>HORA TV PLAYER</span>
+    <span>LIVE STREAMING</span>
+  </div>
+
+</div>
+
 </body>
 </html>
-
